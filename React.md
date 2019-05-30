@@ -21,6 +21,34 @@ VScode users can use [Prettier - Code formatter](https://github.com/prettier/pre
 
 `className="foo-bar"`
 
+**Folder structure**
+
+* Folder names should be lower case
+
+`foo`
+
+* File names should be CamelCased
+
+`FooBar.tsx`
+
+A component folder should have an Index file and an Index CSS/SCSS file as its point of entry.
+
+```
+component
+|_foo
+  |_Index.tsx
+  |_Index.scss
+```
+
+This will make importing the Component referencing only its name and not having to include further sub directory clauses.
+
+```
+import Foo from "./foo";
+
+#instead of
+import Foo from "./foo/main.tsx";
+```
+
 ## Best Practices
 
 **Always use [Typescript](https://www.typescriptlang.org/) to define Interfaces for a Class**
