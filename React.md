@@ -17,6 +17,10 @@ VScode users can use [Prettier - Code formatter](https://github.com/prettier/pre
 
 `import React, { Component } from "react";`
 
+**Class Names should be lowercased and use hyphens for spaces**
+
+`className="foo-bar"`
+
 ## Best Practices
 
 **Always use [Typescript](https://www.typescriptlang.org/) to define Interfaces for a Class**
