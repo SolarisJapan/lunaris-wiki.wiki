@@ -6,7 +6,7 @@ Guide and best practices for using the [React](https://reactjs.org/) framework.
 
 **Make sure to have a Code formatter installed for your code editor.**
 
-VScode users can use [Prettier - Code formatter](https://github.com/prettier/prettier-vscode) and set settings to format on save and paste
+VScode users can use [Prettier - Code formatter](https://github.com/prettier/prettier-vscode) and set the settings to auto format on save and paste
 
 ```
 "editor.formatOnPaste": true,
