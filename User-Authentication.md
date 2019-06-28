@@ -569,7 +569,7 @@ end
 
 ## Login page
 
-We will set up a basic login page, with [[Zurb Foundation[Setup-Phoenix-Zurb-Foundation]]]
+We will set up a basic login page, with [[Zurb Foundation [Setup-Phoenix-Zurb-Foundation]]]
 
 Lets use the phoenix generator for a change
 
@@ -993,7 +993,7 @@ and also fix our `app.html.eex` just a little bit
 
 Your page should now look like this
 
-[[new-session.png]]
+[[images/new-session.png]]
 
 ## Accounts Session tests
 
