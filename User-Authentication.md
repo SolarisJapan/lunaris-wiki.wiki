@@ -1554,3 +1554,4 @@ TODO:
 
 * Speed up Argon2 encryption algorithm for tests
 * Delete sessions on logout
+* Check sessions in the database to make sure they are active
