@@ -5,3 +5,4 @@
   * **[Zurb-Foundation](/SolarisJapan/lunaris-wiki/wiki/Setup-Phoenix-Zurb-Foundation)**
   * **[Deploy to New DigitalOcean Droplet](/SolarisJapan/lunaris-wiki/wiki/Deploy-Phoenix-Project)**
   * **[User Authentication](/SolarisJapan/lunaris-wiki/wiki/User-Authentication)**
+* **[Figurine API](/SolarisJapan/lunaris-wiki/wiki/Figurine-Stopre-API)**
