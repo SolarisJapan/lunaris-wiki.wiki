@@ -1337,10 +1337,7 @@ and add the `logged_in?` function to `accounts.ex`
 Checks the current session for a session token.
 """
 def logged_in?(conn) do
-  case Plug.Conn.get_session(conn, :token) do
-    token when is_bitstring(token) and token != "" -> true
-    _ -> false
-  end
+  Plug.Conn.get_session(conn, :token) && Map.get(conn.private, :current_user)
 end
 ```
 
@@ -1492,19 +1489,29 @@ mkdir lib/your_app/plugs && touch lib/your_app/plugs/bouncer_plug.ex
 
 ```elixir
 defmodule YourApp.Plugs.BouncerPlug do
-  alias YourApp.Accounts
+  alias YourApp.{Accounts, Repo}
   alias YourAppWeb.Router.Helpers, as: Routes
 
   def init(options), do: options
 
   def call(conn, _opts) do
-    if Accounts.logged_in?(conn) do
-      conn
-    else
-      conn
-      |> Phoenix.Controller.redirect(to: Routes.session_path(conn, :new))
-      |> Plug.Conn.halt()
+    case conn |> Plug.Conn.get_session(:token) |> Accounts.get_session_by_token() do
+      nil ->
+        redirect_to_new_session(conn)
+
+      session ->
+        if user = session |> Ecto.assoc(:user) |> Repo.one() do
+          Plug.Conn.put_private(conn, :current_user, user)
+        else
+          redirect_to_new_session(conn)
+        end
     end
+  end
+
+  defp redirect_to_new_session(conn) do
+    conn
+    |> Phoenix.Controller.redirect(to: Routes.session_path(conn, :new))
+    |> Plug.Conn.halt()
   end
 end
 
@@ -1549,6 +1556,8 @@ Try out your new user login
 [[images/session-login-fail.png]]
 
 ## Optimizations
+
+There are a lot of things we can do to make this more performant, or make it more versatile.
 
 TODO:
 
