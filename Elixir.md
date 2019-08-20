@@ -3,8 +3,12 @@
 Even though Elixir covers many code style conventions in the [integrated formatter](https://hexdocs.pm/mix/master/Mix.Tasks.Format.html), there are some cases where the best practice or convention is not immediately obvious. In this wiki we will link to existing resources if possible and only add more information if there are any Lunaris specific conventions.
 
 Some topics might be strongly opinionated, so take everything with a grain of salt and apply common sense before blindly following any advice you find in this wiki or online.
-
+___
 ## Code Style
+
+Code style is mostly covered in the language itself or by community driven style guides.
+
+#### Resources
 
 * [mix format](https://hexdocs.pm/mix/master/Mix.Tasks.Format.html)
 * [community curated style guide](https://github.com/christopheradams/elixir_style_guide)
@@ -34,10 +38,14 @@ The formatter file for a regular mix project is even simpler
   inputs: ["mix.exs", "{config,lib,test}/**/*.{ex,exs}"]
 ]
 ```
-
+___
 ## Testing
 
 A 100% test coverage is usually more decremental than useful in my opinion (especially in phoenix projects where we have many modules only using macros / functions from dependencies which are tested in their respective projects).
+
+**Writing higher level tests _before_ the implementation can help you find a reasonable structure and module naming**
+
+#### Resources
 
 * [elixir school: Testing](https://elixirschool.com/en/lessons/basics/testing/)
 * [Jose Valim on mocking vs mocks](http://blog.plataformatec.com.br/2015/10/mocks-and-explicit-contracts/)
@@ -45,3 +53,77 @@ A 100% test coverage is usually more decremental than useful in my opinion (espe
 * [Testing in Phoenix](https://hexdocs.pm/phoenix/testing.html)
 * [Testing in this Wiki](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)
 * [Test Factories in this Wiki](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)
+* [Doctests](https://elixir-lang.org/getting-started/mix-otp/docs-tests-and-with.html#doctests)
+___
+## Documentation
+
+Elixir has excellent support for code documentation backed into the language out of the box! In fact, when you visit the documentation on `hexdocs.pm` for any given package (and also Elixir itself), it uses the integrated documentation tools. You can even write tests in your documentation!
+
+Please do not neglect writing documentation. Sometimes writing documentation for a module or function before starting the implementation can help setting natural boundaries / limit the concerns a function or module should have.
+
+There are some packages with excellent documentation, if you want some inspiration, you can look into the code for [ecto](https://github.com/elixir-ecto/ecto/blob/master/lib/ecto.ex).
+
+### A few things you want to document
+
+#### @moduledoc
+
+Describe what this module is used for, give some examples and try to explain in what context this module is supposed to be used.
+
+#### @doc
+
+Again, at least give some examples. If you have multiple function heads, please don't forget to explain what the difference is between the usage with different arguments. If there is anything to keep in mind when using the function, don't forget to mention it.
+
+#### Use `COMBAK`, `TODO`, `BUG`, `INFO` etc for "inline" documentation
+
+There [atom packages to highlight comment keywords](https://github.com/mrodalgaard/atom-todo-show), and it also makes it easier to find todos and bugs later on.
+
+#### Use the documentation
+
+Documentation websites can be generated, but in general it's good enough to have the documentation in your code. When done correctly, it also gives you some useful tools for usage in iex.
+
+```elixir
+# iex -S mix
+
+iex> h Ecto.Query
+# Output:
+#
+# Defines a repository.
+#
+# A repository maps to an underlying data store, controlled by the adapter. For
+# example, Ecto ships with a Postgres adapter that stores data into a PostgreSQL
+# database.
+# ...
+
+iex> Ecto.Query.__info__ :functions
+[
+  __struct__: 0,
+  __struct__: 1,
+  exclude: 2,
+  first: 1,
+  first: 2,
+  has_named_binding?: 2,
+  last: 1,
+  last: 2,
+  reverse_order: 1,
+  subquery: 1,
+  subquery: 2
+]
+
+iex> h Ecto.Query.exclude
+# Output:
+#
+# Resets a previously set field on a query.
+#
+# It can reset many fields except the query source (from). When excluding a
+# :join, it will remove all types of joins. If you prefer to remove a single type
+# of join, please see paragraph below.
+#
+# ## Examples
+# ...
+```
+
+#### Resources
+
+* [Official Elixir docs](https://hexdocs.pm/elixir/writing-documentation.html)
+* [Elixir School](https://elixirschool.com/en/lessons/basics/documentation/)
+* [Doctests](https://elixir-lang.org/getting-started/mix-otp/docs-tests-and-with.html#doctests)
