@@ -1,5 +1,3 @@
-# Testing Elixir
-
 ### A few universal tips for testing
 
 These tips should be language and test framework agnostic. It is definitely opinionated!
