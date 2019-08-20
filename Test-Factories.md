@@ -2,7 +2,7 @@
 
 One dependency worth mention is Ex Machina by Thoughtbot: https://github.com/thoughtbot/ex_machina.
 
-There are some minor inconveniences when using this dependency. Interconnected associations to certain models were somewhat difficult to create and associate in the proper order. Also dividing app models into multiple schemas under different contexts created issues as well. If the context where an association is created is not responsible for the creation of the current model, then this must all be simulated in-order with Ex Machina.
+There are however some minor inconveniences when using this dependency. Interconnected associations to certain models were somewhat difficult to create and associate in the proper order. Also dividing app models into multiple schemas under different contexts created issues as well. If the context where an association is created is not responsible for the creation of the current model, then this must all be simulated in-order with Ex Machina.
 
 One alternative is custom factories which has proven not too difficult. The following code snippet is an example factory for a _Shop_. Any fields within the `@attributes` array will be set to a default value given by `defaults/2`. This specific example also shows the possibility for the defaults to consider other attributes already built.
 
