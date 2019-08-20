@@ -6,4 +6,5 @@
   * **[Deploy to New DigitalOcean Droplet](/SolarisJapan/lunaris-wiki/wiki/Deploy-Phoenix-Project)**
   * **[User Authentication](/SolarisJapan/lunaris-wiki/wiki/User-Authentication)**
 * **[Figurine API](/SolarisJapan/lunaris-wiki/wiki/Figurine-Stopre-API)**
-* **[Elixir Best Practice](/SolarisJapan/lunaris-wiki/wiki/Elixir-Best-Practice)**
+* **[Elixir](/SolarisJapan/lunaris-wiki/wiki/Elixir)**
+  * **[Testing](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)**
