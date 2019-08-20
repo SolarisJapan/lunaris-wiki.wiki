@@ -15,7 +15,7 @@ Therefore if a _Merchant_ or _ShopGroup_ already exists in the built attributes,
 
 The use of this factory would require a schema with changesets for each factory as well (in this example _Test.Shop_).
 
-```
+```elixir
 defmodule Core.Factories.ShopFactory do
   alias Core.{Test, Repo, Factories}
 
