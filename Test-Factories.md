@@ -75,3 +75,5 @@ end
 This factory scheme is still a work in progress. There would be less overhead in the testing scheme without needing to maintain both a contextualized schema and a test schema. As such the factory function expected to build and create models could use the same schema as used for that purpose within the app. Arguably testing is itself a context and as such is worth the overhead.
 
 It would also be beneficial to rework the compile-time `@attributes` array. This also adds a slight but inconvenient amount of maintenance for the factories. Adding a new field with a factory default requires adding that field to this array.
+
+The factories in a project are also nearly identical to one another. The only differences are their default function and `@attributes` array. Perhaps a more meta approach would extract the `insert`, `build`, and `attributes` functions into a _Factory_ module for less overhead.
