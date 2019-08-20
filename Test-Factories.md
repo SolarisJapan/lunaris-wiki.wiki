@@ -65,3 +65,11 @@ defmodule Core.Factories.ShopFactory do
   end
 end
 ```
+
+*Note* that with the given factory above, one is expected to pass the id of an association rather than the struct itself. This is also to avoid concerns of contextualization you might face otherwise.
+
+### Areas for improvement
+
+This factory scheme is still a work in progress. It would be less overhead to maintain both a contextualized schema and a test schema. As such the factory function expected to build and create models could be the same used for that purpose within the app. Arguably testing is itself a context and as such is worth the overhead.
+
+It would also be beneficial to rework the compile-time `@attributes` array. This also adds a slight but inconvenient amount of maintenance for the factories. Adding a new field with a factory default requires adding that field to this array.
