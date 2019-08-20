@@ -77,7 +77,7 @@ Again, at least give some examples. If you have multiple function heads, please 
 
 There [atom packages to highlight comment keywords](https://github.com/mrodalgaard/atom-todo-show), and it also makes it easier to find todos and bugs later on.
 
-#### Use the documentation
+### Use the documentation
 
 Documentation websites can be generated, but in general it's good enough to have the documentation in your code. When done correctly, it also gives you some useful tools for usage in iex.
 
