@@ -43,4 +43,5 @@ A 100% test coverage is usually more decremental than useful in my opinion (espe
 * [Jose Valim on mocking vs mocks](http://blog.plataformatec.com.br/2015/10/mocks-and-explicit-contracts/)
 * [Mox, a library to create mocks for predefined behaviours](https://github.com/plataformatec/mox)
 * [Testing in Phoenix](https://hexdocs.pm/phoenix/testing.html)
-* [Testing this Wiki](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)
+* [Testing in this Wiki](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)
+* [Test Factories in this Wiki](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)

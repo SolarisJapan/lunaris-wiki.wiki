@@ -8,3 +8,4 @@
 * **[Figurine API](/SolarisJapan/lunaris-wiki/wiki/Figurine-Stopre-API)**
 * **[Elixir](/SolarisJapan/lunaris-wiki/wiki/Elixir)**
   * **[Testing](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)**
+  * **[Test Factories](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)**
