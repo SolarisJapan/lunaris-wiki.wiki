@@ -70,6 +70,6 @@ end
 
 ### Areas for improvement
 
-This factory scheme is still a work in progress. It would be less overhead to maintain both a contextualized schema and a test schema. As such the factory function expected to build and create models could be the same used for that purpose within the app. Arguably testing is itself a context and as such is worth the overhead.
+This factory scheme is still a work in progress. There would be less overhead in the testing scheme without needing to maintain both a contextualized schema and a test schema. As such the factory function expected to build and create models could use the same schema as used for that purpose within the app. Arguably testing is itself a context and as such is worth the overhead.
 
 It would also be beneficial to rework the compile-time `@attributes` array. This also adds a slight but inconvenient amount of maintenance for the factories. Adding a new field with a factory default requires adding that field to this array.
