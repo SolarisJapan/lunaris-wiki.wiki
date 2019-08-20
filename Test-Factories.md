@@ -1,6 +1,6 @@
 ## Test Factories
 
-### Ex machina
+### Ex Machina
 One dependency worth mention is Ex Machina by Thoughtbot (those behind Ruby's FactoryBot): https://github.com/thoughtbot/ex_machina.
 
 There are however some minor inconveniences when using this dependency. Interconnected associations to certain models were somewhat difficult to create and associate in the proper order. Also dividing app models into multiple schemas under different contexts created issues as well. If the context where an association is created is not responsible for the creation of the current model, then this must all be simulated in-order with Ex Machina. Potentially a test context for schemas like those explained below will provide easier use of Ex Machina as well.
