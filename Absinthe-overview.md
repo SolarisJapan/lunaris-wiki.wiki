@@ -26,4 +26,21 @@ defp deps do
   ]
 end
 ```
+## Install deps
+```
+mix deps.get
+```
+
+## Then then update the router.ex
+```
+scope "/api" do
+  pipe_through :api
+  
+  forward("/graphql", Absinthe.Plug, schema: MyAppWeb.Graphql.Schema)
+
+  if Mix.env() == :dev do
+    forward("/graphiql", Absinthe.Plug.GraphiQL, schema: MyAppWebWeb.Graphql.Schema)
+  end
+end
+```
 
