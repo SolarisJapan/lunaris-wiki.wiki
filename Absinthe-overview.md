@@ -9,7 +9,7 @@ http://absinthe-graphql.org/
   * [AbsinthePlug](https://hex.pm/packages/absinthe_plug)
   * [AbsintheEcto](https://hex.pm/packages/absinthe_ecto)
 
-```
+```elixir
 defp deps do
     [
       {:phoenix, "~> 1.4.9"},
@@ -27,11 +27,12 @@ defp deps do
 end
 ```
 ## Install deps
-```
+```elixir
 mix deps.get
 ```
 
 ## Then then update the router.ex
+
 ```
 scope "/api" do
   pipe_through :api
@@ -42,5 +43,6 @@ scope "/api" do
     forward("/graphiql", Absinthe.Plug.GraphiQL, schema: MyAppWebWeb.Graphql.Schema)
   end
 end
+
 ```
 
