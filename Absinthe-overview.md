@@ -33,7 +33,7 @@ mix deps.get
 
 ## Then then update the router.ex
 
-```
+```elixir
 scope "/api" do
   pipe_through :api
   
