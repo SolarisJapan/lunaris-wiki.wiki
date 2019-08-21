@@ -5,9 +5,9 @@ http://absinthe-graphql.org/
 ## Installation absinthe to Elixir/Phoenix app
 
 * First you need absinthe package
-  * Absinthe (https://hex.pm/packages/absinthe)
-  * AbsinthePlug (https://hex.pm/packages/absinthe_plug)
-  * AbsintheEcto (https://hex.pm/packages/absinthe_ecto)
+  * [Absinthe](https://hex.pm/packages/absinthe)
+  * [AbsinthePlug](https://hex.pm/packages/absinthe_plug)
+  * [AbsintheEcto](https://hex.pm/packages/absinthe_ecto)
 
 ```
 defp deps do
