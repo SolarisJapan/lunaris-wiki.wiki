@@ -127,3 +127,19 @@ iex> h Ecto.Query.exclude
 * [Official Elixir docs](https://hexdocs.pm/elixir/writing-documentation.html)
 * [Elixir School](https://elixirschool.com/en/lessons/basics/documentation/)
 * [Doctests](https://elixir-lang.org/getting-started/mix-otp/docs-tests-and-with.html#doctests)
+
+### Debugging
+* [Official Elixir docs] (https://hexdocs.pm/iex/IEx.Pry.html)
+```
+# require pry
+require IEx
+
+# then call IEx.pry()
+defmodule Debug.PageController do
+  use Debug.Web, :controller
+  def index(conn, _params) do
+    IEx.pry
+    render conn, "index.html"
+  end
+end
+```
