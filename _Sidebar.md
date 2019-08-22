@@ -9,3 +9,6 @@
 * **[Elixir](/SolarisJapan/lunaris-wiki/wiki/Elixir)**
   * **[Testing](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)**
   * **[Test Factories](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)**
+* **[Absinthe](/SolarisJapan/lunaris-wiki/wiki/Absinthe)**
+  * **[Overview](/SolarisJapan/lunaris-wiki/wiki/Absinthe-overview)**
+

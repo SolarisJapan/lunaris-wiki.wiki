@@ -128,6 +128,7 @@ iex> h Ecto.Query.exclude
 * [Elixir School](https://elixirschool.com/en/lessons/basics/documentation/)
 * [Doctests](https://elixir-lang.org/getting-started/mix-otp/docs-tests-and-with.html#doctests)
 
+<<<<<<< HEAD
 ## Debugging
 
 As a central part of our daily work, it is important to know what Elixir has to offer in terms of debugging tools.
@@ -160,3 +161,20 @@ If you have set a breakpoint, incoming parallel requests might become a problem.
 ```elixir
 # TODO
 ```
+=======
+### Debugging
+* [Official Elixir docs] (https://hexdocs.pm/iex/IEx.Pry.html)
+```
+# require pry
+require IEx
+
+# then call IEx.pry()
+defmodule Debug.PageController do
+  use Debug.Web, :controller
+  def index(conn, _params) do
+    IEx.pry
+    render conn, "index.html"
+  end
+end
+```
+>>>>>>> b77bb2ff1aba574504ceaa6cf9a5de17e6f43f80
