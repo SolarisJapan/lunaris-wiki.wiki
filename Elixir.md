@@ -127,3 +127,36 @@ iex> h Ecto.Query.exclude
 * [Official Elixir docs](https://hexdocs.pm/elixir/writing-documentation.html)
 * [Elixir School](https://elixirschool.com/en/lessons/basics/documentation/)
 * [Doctests](https://elixir-lang.org/getting-started/mix-otp/docs-tests-and-with.html#doctests)
+
+## Debugging
+
+As a central part of our daily work, it is important to know what Elixir has to offer in terms of debugging tools.
+
+If you are coming from a Ruby background, debugging might look quite different from what you are used to, as there is way less runtime magic available, making the usage of some tools "harder" - or more explicit.
+
+If you are used to a language that has an IDE that lets you set breakpoints etc (like Java), debugging in Elixir might not come as natural to you, and you have to adjust to having to do more coding, than clicking.
+
+Nevertheless, there are great tools for Elixir.
+
+### Resources
+
+* [Plataformatec blogpost on debugging](http://blog.plataformatec.com.br/2016/04/debugging-techniques-in-elixir-lang/)
+* [Official Elixir Guide](https://elixir-lang.org/getting-started/debugging.html)
+* [Elixir School](https://elixirschool.com/en/lessons/specifics/debugging/)
+* [Debugging talk (Video)](https://www.youtube.com/watch?v=nNbl2mIOEYE)
+
+### A word on Dialyzer
+
+While it is a great tool to make Elixir a little "type save - ish", it does not perform that great in Phoenix projects, and is hard to implement if not done right from the start of the project. However, the typespec notations can be used as a documentation tool, without running Dialyzer.
+
+### Debugging in Phoenix
+
+Keep in mind that you can run a project in iex `iex -S mix`, and since the phoenix server is simply a mix task, you can start it as an interactive console `iex -S mix phx.server`.
+
+The problem with this approach is, that log messages will mess with your interactive session.
+
+If you have set a breakpoint, incoming parallel requests might become a problem. You can set a "lock" using `ets` to avoid elixir trying to open multiple breakpoints.
+
+```elixir
+# TODO
+```
