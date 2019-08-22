@@ -128,7 +128,6 @@ iex> h Ecto.Query.exclude
 * [Elixir School](https://elixirschool.com/en/lessons/basics/documentation/)
 * [Doctests](https://elixir-lang.org/getting-started/mix-otp/docs-tests-and-with.html#doctests)
 
-<<<<<<< HEAD
 ## Debugging
 
 As a central part of our daily work, it is important to know what Elixir has to offer in terms of debugging tools.
@@ -145,6 +144,7 @@ Nevertheless, there are great tools for Elixir.
 * [Official Elixir Guide](https://elixir-lang.org/getting-started/debugging.html)
 * [Elixir School](https://elixirschool.com/en/lessons/specifics/debugging/)
 * [Debugging talk (Video)](https://www.youtube.com/watch?v=nNbl2mIOEYE)
+* [IEx.pry](https://hexdocs.pm/iex/IEx.Pry.html)
 
 ### A word on Dialyzer
 
@@ -152,18 +152,8 @@ While it is a great tool to make Elixir a little "type save - ish", it does not 
 
 ### Debugging in Phoenix
 
-Keep in mind that you can run a project in iex `iex -S mix`, and since the phoenix server is simply a mix task, you can start it as an interactive console `iex -S mix phx.server`.
+Keep in mind that you can run a project in iex `iex -S mix`, and since the phoenix server is simply a mix task, you can start it as an interactive console `iex -S mix phx.server`. You can set a breakpoint like this
 
-The problem with this approach is, that log messages will mess with your interactive session.
-
-If you have set a breakpoint, incoming parallel requests might become a problem. You can set a "lock" using `ets` to avoid elixir trying to open multiple breakpoints.
-
-```elixir
-# TODO
-```
-=======
-### Debugging
-* [Official Elixir docs] (https://hexdocs.pm/iex/IEx.Pry.html)
 ```
 # require pry
 require IEx
@@ -177,4 +167,9 @@ defmodule Debug.PageController do
   end
 end
 ```
->>>>>>> b77bb2ff1aba574504ceaa6cf9a5de17e6f43f80
+
+The problem with this approach is, that log messages will mess with your interactive session, parallel requests might become a problem. You can set a "lock" using `ets` to avoid elixir trying to open multiple breakpoints.
+
+```elixir
+# TODO
+```
