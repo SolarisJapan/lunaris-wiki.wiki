@@ -171,5 +171,26 @@ end
 The problem with this approach is, that log messages will mess with your interactive session, parallel requests might become a problem. You can set a "lock" using `ets` to avoid elixir trying to open multiple breakpoints.
 
 ```elixir
-# TODO
+  def pry_check? do
+    unless :undefined == :ets.whereis(:pry_check) do
+      with {"pry", engagement} <-
+             :ets.lookup(:pry_check, "pry")
+             |> List.first(),
+           do: engagement
+    end
+  end
+
+  def engage_pry do
+    if :undefined == :ets.whereis(:pry_check) do
+      :ets.new(:pry_check, [:set, :protected, :named_table])
+    end
+
+    :ets.insert(:pry_check, {"pry", true})
+  end
+
+  def disengage_pry do
+    unless :undefined == :ets.whereis(:pry_check) do
+      :ets.insert(:pry_check, {"pry", false})
+    end
+  end
 ```
