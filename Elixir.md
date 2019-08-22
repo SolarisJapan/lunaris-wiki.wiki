@@ -171,6 +171,7 @@ end
 The problem with this approach is, that log messages will mess with your interactive session, parallel requests might become a problem. You can set a "lock" using `ets` to avoid elixir trying to open multiple breakpoints.
 
 ```elixir
+defmodule MyAppWeb.PryCheck do
   def pry_check? do
     unless :undefined == :ets.whereis(:pry_check) do
       with {"pry", engagement} <-
@@ -193,4 +194,18 @@ The problem with this approach is, that log messages will mess with your interac
       :ets.insert(:pry_check, {"pry", false})
     end
   end
+end
+```
+
+These functions can then be used in the following manner:
+
+```elixir
+import MyAppWeb.PryCheck
+
+unless pry_check? do
+  engage_pry
+  require IEx
+  IEx.pry()
+  disengage_pry
+end
 ```
