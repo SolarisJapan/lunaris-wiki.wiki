@@ -1,4 +1,4 @@
-# Contexts
+# Contextualized Modules
 Ecto's system of schemas and changesets can be leveraged to provide a framework for contextualizing modules in your application. There could be many use cases for contexts. Imagine an app which deals heavily with Shopify's order and fulfillment webhooks and APIs. We can also expect there to be some UI for this app.
 
 ## Restricting Possibilities
