@@ -7,6 +7,7 @@
   * **[User Authentication](/SolarisJapan/lunaris-wiki/wiki/User-Authentication)**
 * **[Figurine API](/SolarisJapan/lunaris-wiki/wiki/Figurine-Stopre-API)**
 * **[Elixir](/SolarisJapan/lunaris-wiki/wiki/Elixir)**
+  * **[Contexts](/SolarisJapan/lunaris-wiki/wiki/Contexts)**
   * **[Testing](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)**
   * **[Test Factories](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)**
 * **[Absinthe](/SolarisJapan/lunaris-wiki/wiki/Absinthe)**
