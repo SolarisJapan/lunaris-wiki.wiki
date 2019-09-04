@@ -354,6 +354,22 @@ These are mostly environment variables use by Edeliver in the shell scripts.  Go
 You can read more about the configuration variables in their wiki ( https://github.com/edeliver/edeliver/wiki/Configuration-(.deliver-config) )
 
 
+### Enabling your App to Restart
+
+If the server reboots for any reason, you likely want to app to automatically come back online.
+
+```
+sudo touch /etc/systemd/system/my_app.service
+```
+
+Edeliver's wiki provides a [template service file](https://github.com/edeliver/edeliver/wiki/Example-Init-Scripts) for this (use the systemd format). Insert the contents in the file we just created.
+
+Run the following command to ensure this service starts on reboot:
+
+```
+sudo systemctl enable my_app.service
+```
+
 ## Project prod configuration
 We'll need to make some changes to the default production configuration in our project.
 
@@ -522,6 +538,11 @@ sudo service nginx restart
 
 You can now access your new server **new_application_name.slrs.io** and nginx will route requests to your Phoenix application running on port 4000.
 
+You will also want to ensure that Nginx restarting on server reboot is enabled with the following command:
+
+```
+sudo systemctl enable nginx.service
+```
 
 ## Hardening the Server
 
