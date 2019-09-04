@@ -538,7 +538,7 @@ sudo service nginx restart
 
 You can now access your new server **new_application_name.slrs.io** and nginx will route requests to your Phoenix application running on port 4000.
 
-You will also want to ensure that Nginx restarting on server reboot is enabled with the following command:
+You will also want to ensure that Nginx restarts on server reboot with the following command:
 
 ```
 sudo systemctl enable nginx.service
