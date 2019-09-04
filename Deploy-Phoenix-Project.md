@@ -356,7 +356,7 @@ You can read more about the configuration variables in their wiki ( https://gith
 
 ### Enabling your App to Restart
 
-If the server reboots for any reason, you likely want to app to automatically come back online.
+If the server reboots for any reason, you likely want to app to automatically come back online. We can create a systemd service to do this.
 
 ```
 sudo touch /etc/systemd/system/my_app.service
