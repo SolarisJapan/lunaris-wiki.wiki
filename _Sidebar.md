@@ -6,6 +6,7 @@
   * **[Deploy to New DigitalOcean Droplet](/SolarisJapan/lunaris-wiki/wiki/Deploy-Phoenix-Project)**
   * **[User Authentication](/SolarisJapan/lunaris-wiki/wiki/User-Authentication)**
   * **[Cowboy without Nginx](/SolarisJapan/lunaris-wiki/wiki/Cowboy-without-Nginx)**
+  * **[Phoenix in Production Tips](/SolarisJapan/lunaris-wiki/wiki/Phoenix-in-Production)**
 * **[Figurine API](/SolarisJapan/lunaris-wiki/wiki/Figurine-Stopre-API)**
 * **[Elixir](/SolarisJapan/lunaris-wiki/wiki/Elixir)**
   * **[Contexts](/SolarisJapan/lunaris-wiki/wiki/Contexts)**
