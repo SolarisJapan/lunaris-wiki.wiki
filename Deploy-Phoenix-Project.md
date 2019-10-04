@@ -4,8 +4,6 @@ These steps assume you have a working phoenix/elixir project and have reached th
 
 :fire: ** In all code examples, don't forget to replace `NewApplicationName` and `new_application_name` with the name of your app! ** :fire:
 
-
-
 ## Create Target Server on Digital Ocean
 
 Start by creating a new Droplet on Digital Ocean, some key points:
@@ -466,6 +464,8 @@ i.e.:   http://new_application_name.slrs.io:4000
 
 ## Install Nginx
 Nginx is a powerful HTTP server and reverse proxy which is widely adopted and straightforward to install and configure.
+
+> You could run phoenix without Nginx [as shown in this wiki](/SolarisJapan/lunaris-wiki/wiki/Cowboy-without-Nginx), but you should probably not do that unless you have a good reason.
 
 Log in as `root` to the target server and install Nginx with these commands:
 
