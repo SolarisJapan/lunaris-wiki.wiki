@@ -12,7 +12,7 @@ Most of the approaches in this wiki came from [this blog post](https://progressp
 
 ## Server settings in `prod.secret.ex` or `prod.ex`
 
-The linux permission system will not let you run an app listening on ports under `1000` when not running under `root`. For security reasons, we do not want to run the app under root, so the easiest way around this is to configure [iptables to redirect incoming requests on port `80` (http) and `443` (https)](#forwarding-requests-from-port-80-443-to-your-app) to - for example - `4080` and `4443` and have cowboy listen to those ports.
+The linux permission system will not let you run an app listening on ports under `1000` when not running under `root`. For security reasons, we do not want to run the app under root, so the easiest way around this is to configure [iptables to redirect incoming requests on port `80` (http) and `443` (https)](#forwarding-requests-from-port-80--443-to-your-app) to - for example - `4080` and `4443` and have cowboy listen to those ports. 
 
 ```elixir
 # prod.exs or prod.secret.exs
