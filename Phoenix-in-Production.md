@@ -48,6 +48,14 @@ grep "get_me_something!" apps/my_app/var/log/erlang.log.* -C 10
 
 `-C 10` means "the line matching my search +10 lines before, +10 lines after". You can also use `-A 10` (10 lines `A`fter) or `-B 10` (10 lines `B`efore). `grep` also supports regular expressions with `-E`.
 
+### Observe all log files at the same time
+
+It is often inconvenient to open multiple log files before you find the current log file. On Ubuntu, there is a tool called [multitail](https://linuxhint.com/install-multitail-ubuntu/)
+
+![](https://d1sz9tkli0lfjq.cloudfront.net/items/2N0D1w0b2m2X2e1Z1344/Screen%20Recording%202019-10-08%20at%2002.46%20PM.gif?v=38dd91f2)
+
+You can open all log files with `multitail apps/my_app/var/log/erlang.log.*`
+
 ## Interactive console
 
 There are 2 ways of opening an interactive console (i.e. a console with your project's dependencies and modules).
