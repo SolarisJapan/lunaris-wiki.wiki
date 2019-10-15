@@ -95,7 +95,7 @@ If this is done correctly, you should now be able to log into the server from yo
 ## Install Erlang and Elixir on the target server
 Log in as the `deploy` user and use the following commands to add erlang apt repository on your system.
 
-> Note: You can switch to the `deploy` user with **su deploy** than back to root with **exit** or you can ssh in and keep anither session open, **ssh deploy@(ip address)**
+> Note: You can switch to the `deploy` user with **su deploy** than back to root with **exit** or you can ssh in and keep another session open, **ssh deploy@(ip address)**
 
 You can simply download erlang repository package from its official website and install on your system. This will install all of its dependencies as well.
 
