@@ -192,6 +192,23 @@ GRANT ALL PRIVILEGES ON DATABASE new_application_database_prod TO phx;
 
 
 
+## Additional Server Configuration
+### Add github to list of knownhosts
+
+attempt to connect to github via ssh
+```
+$ ssh -T git@github.com 
+```
+and confirm to add it to list of knownhosts 
+
+### Make
+install make and make essentials 
+
+### Project Dependences 
+Your project may have dependences that need to be installed, for example the Lunaful project needed redis to be installed and wkhtmltopdf is needed to generate pdfs. Make sure to install the dependencies needed by your project.
+
+
+
 ## Production Configuration
 ### Create prod.secret.exs
 Phoenix created a config/prod.secret.exs file with your project.  This is production connectivity information and thus ignored by git for security. We need to create this file on the target server. We're also going to store our applications in  ~/apps/<appname> format which is the equivalent of /home/deploy/apps/<appname>.
