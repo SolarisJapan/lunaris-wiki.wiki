@@ -1,6 +1,6 @@
 ## Systemd Services
 
-Systemd is a program that controls what runs at startup in a Linux system. It can also monitor the processes started in a systemd service and allow for easy logging, controls such as restart / stop, and can restart the process if it crashes.
+[Systemd](https://www.freedesktop.org/wiki/Software/systemd/) is a program that controls what runs at startup in a Linux system. It can also monitor the processes started in a systemd service and allow for easy logging, controls such as restart / stop, and can restart the process if it crashes.
 
 ## Creating a service
 
@@ -31,6 +31,40 @@ Store unit files here:
 # User services
 /etc/systemd/user
 ```
+### Purpose
+
+The most obvious reasons is so that the app / script will restart on crash or server reboot. As seen in the Sidekiq example, restarting after a crash is set within the unit file. In order to have the service start on server reboot use the following command:
+```
+systemctl [--user] enable example.service
+```
+
+Systemd also provides realtime monitoring of the service's output (explained below). It can also help to run apps which may have multiple self-contained components. In order to ensure these operate together you may want to look into systemd targets. This can allow you to group unit files so that they can all be started or stopped simultaneously. They can also be set to exit if the other members of the target are not active for example.
+
+### Commands
+
+#### Management
+Systemd has commands to help manage and monitor services.
+
+```
+# Manage the service
+systemctl [--user] start|stop|restart example.service
+# Check that the service is running correctly
+systemctl [--user] status example.service
+# Reload all unit files after changes
+systemctl [--user] daemon-reload
+```
+
+### Monitoring
+
+Systemd works with journalctl to allow you to see logs output by the script being run.
+```
+# All services
+journalctl [--follow]
+# Specific system service
+journalctl [--follow] -u example.service
+# Specific user service
+journalctl [--follow] --user-unit example_user.service
+```
 
 ### Troubleshooting
 
@@ -43,5 +77,15 @@ Try running this command again and then relogging into the user.
 ```
 loginctl enable-linger $USER
 ```
+If the problem persists check the value of this environment variable:
+```
+# Should look something like
+# /run/user/1000
+printenv XDG_RUNTIME_DIR
+```
+If this environment variable is not set you can try adding it to your environment:
+```
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+```
 
-If there seem to be issues with permissions then it could be a good idea to use `chown` on the specific user unit file to granting ownership to the appropriate user.
+If there seem to be issues with permissions then it could be a good idea to use `chown` to grant ownership of the specific user unit file to the appropriate user.
