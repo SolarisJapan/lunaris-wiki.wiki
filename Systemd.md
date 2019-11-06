@@ -31,6 +31,14 @@ Store unit files here:
 # User services
 /etc/systemd/user
 ```
+
+For user unit files it seems that the attribute `WantedBy=multi-user.target` (as used in the Sidekiq example above) may not be applicable. Instead user unit files may need to use `WantedBy=default.target` or completely remove this attribute.
+```
+[Install]
+#WantedBy=multi-user.target
+WantedBy=default.target
+```
+
 ### Purpose
 
 The most obvious reasons is so that the app / script will restart on crash or server reboot. As seen in the Sidekiq example, restarting after a crash is set within the unit file. In order to have the service start on server reboot use the following command:
