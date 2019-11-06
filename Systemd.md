@@ -65,6 +65,13 @@ journalctl [--follow] -u example.service
 # Specific user service
 journalctl [--follow] --user-unit example_user.service
 ```
+#### Targets
+
+If your service unit files have been grouped into a target they can be managed in the same way as service unit files. Exactly what it means to start or stop your target depends on whether the services are "required", "wanted", etc as set in the target unit file.
+
+```
+systemctl [--user] start|stop|restart example.target
+```
 
 ### Troubleshooting
 
