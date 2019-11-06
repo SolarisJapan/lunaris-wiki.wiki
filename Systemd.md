@@ -54,7 +54,7 @@ systemctl [--user] status example.service
 systemctl [--user] daemon-reload
 ```
 
-### Monitoring
+#### Monitoring
 
 Systemd works with journalctl to allow you to see logs output by the script being run.
 ```
