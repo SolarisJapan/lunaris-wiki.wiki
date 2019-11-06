@@ -68,6 +68,7 @@ journalctl [--follow] --user-unit example_user.service
 
 ### Troubleshooting
 
+##### Failed to connect to bus
 If using user services and experiencing this issue
 ```
 user@server:~# systemctl --user status
@@ -87,5 +88,7 @@ If this environment variable is not set you can try adding it to your environmen
 ```
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
 ```
-
+##### Permissions
 If there seem to be issues with permissions then it could be a good idea to use `chown` to grant ownership of the specific user unit file to the appropriate user.
+
+If journalctl is giving permissions errors for user unit files it provides some solutions.
