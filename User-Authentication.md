@@ -228,16 +228,18 @@ touch test/accounts_test.exs
 touch test/accounts_test.exs && mkdir /test/factories && touch test/factories/user_factory.ex && touch test/factories/factory.ex
 ```
 
-### Factories _(You can skip this part if you do not want to use factories)_
+### Factories _*(You can skip this part if you do not want to use factories)*_
 
+Factories are a convenient way to populate your database with necessary entries, and provide reasonable, overwritable default values.
 Add the factories path to `elixir_paths/1` in `mix.exs`
 
 ```elixir
 defp elixirc_paths(:test), do: ["lib", "test/support", "test/factories"]
 ```
 
-We want to introduce a generic `Factory` to be usable as a DSL in our factories. We are basically building
-a custom [ex_machina](https://github.com/thoughtbot/ex_machina/) here. The reason why we want to implement the factory ourselves is that is easier to customize our own code, instead of relying on the way other packages (like `ex_machina`) do it.
+We want to introduce a generic `Factory` to be usable as a DSL in our factories. In this tutorial, we are going to build a custom [ex_machina](https://github.com/thoughtbot/ex_machina/) - this is mainly for educational reasons, in most apps using [ex_machina](https://github.com/thoughtbot/ex_machina/) works perfectly well. The reason why you would maybe want to implement the factory yourself is that is easier to customize your own code, and especially creating associations is not always exactly the way you might need it with ex_machina.
+
+_*If you do not want to use a custom made factory, install ex_machina and skip this part*_
 
 We will implement `insert!` and `sequence` as well as define the `__using__` macro:
 
