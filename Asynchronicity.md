@@ -96,7 +96,13 @@ The following will allow only up to 5 seconds *total* for each task to complete,
 
 ## Concerns
 
-There are some things to keep in mind when using asynchronous processing.
+These are some things to keep in mind when using asynchronous processing.
+
+### Shopify Webhooks
+
+Shopify webhooks are a great example of something that should be processed asynchronously, namely via [background processing](https://github.com/SolarisJapan/lunaris-wiki/wiki/Asynchronicity#background-processing). Shopify will continue to send you webhooks until you respond with a 200 status code. After too many failures they may delete that webhook from your app.
+
+To prevent this from happening the webhooks should simply be accepted with minimal manipulation and queued as a job for a worker to perform later. Shopify is happy that your webhooks all pass, and you have better control over the frequency and max attempt count of the retries, better logging and error handling potential, and you can choose when to try the worker after fixing any errors.
 
 ### Race Conditions
 
