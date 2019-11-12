@@ -25,7 +25,7 @@ There are a few main ways commonly employed to allow asynchronous programming. T
 To explain the terminology used here:
 >A *job* (or task) is placed into a *queue* which is being monitored by a *worker*. The *worker* performs the *job* while removing its entry from the *queue*.
 
-Examples of background processing libraries include [Sidekiq](https://github.com/mperham/sidekiq) for Ruby and [Exq](https://github.com/akira/exq) for Elixir.
+Examples of background processing libraries include ActiveJob and [Sidekiq](https://github.com/mperham/sidekiq) for Ruby and [Exq](https://github.com/akira/exq) for Elixir.
 
 This method of asynchronous programming may be advantageous if the job's completion has no bearing on the execution of the remaining code in the current script. The job is simply queued and forgotten by the current application runtime.
 
