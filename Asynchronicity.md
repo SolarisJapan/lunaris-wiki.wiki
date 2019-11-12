@@ -16,7 +16,7 @@ Here are a few times where you may want to consider asynchronous programming:
 
 Of course the main stipulation of deciding if asynchronous programming is appropriate is if it's possible. It will only work if each element performed asynchronous does not require completion of the other tasks first or potentially impact the way the other tasks perform.
 
-## Manners of Implementation
+## Methods of Implementation
 
 There are a few main ways commonly employed to allow asynchronous programming. Through the use of background processing (jobs, queues, and workers), or by using a task supervisor.
 
