@@ -93,3 +93,19 @@ The following will allow only up to 5 seconds *total* for each task to complete,
 [fn -> Process.sleep 6000 end, fn -> Process.sleep 11000 end, fn -> Process.sleep 16000 end]
 |> Enum.map(&Task.async(&1)) |> Task.yield_many()
 ```
+
+## Concerns
+
+There are some things to keep in mind when using asynchronous processing.
+
+### Race Conditions
+
+If your asynchronous processing is manipulating the database then you should be mindful of possible race conditions. As an example from EasyPoints, a job would be queued every few minutes via a cron job to give points for any fulfillments over a week old. It is possible that a customer had multiple fulfillments created for them within a few minute window, and the batch job would attempt to give them points for both of these at the same time.
+
+Two separate instances of the worker responsible for awarding points would access the database at the same time to see their current balance and increase it by the awarded amount. However they both accessed the database before either of them had finished so one of the workers overwrote the job the other work performed.
+
+If you are preforming batch jobs that manipulate the database, you may want to group all updates to a single entry pro grammatically, and then preform an update only once per entry per batch.
+
+### Idempotency
+
+Particularly important for [background processing](https://github.com/SolarisJapan/lunaris-wiki/wiki/Asynchronicity#background-processing) is [idempotency](https://www.restapitutorial.com/lessons/idempotency.html). Essentially if a task is performed multiple times in a row it should have the same impact as if it were preformed once.
