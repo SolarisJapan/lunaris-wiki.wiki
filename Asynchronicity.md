@@ -50,7 +50,7 @@ You can also queue multiple events
 |> Enum.map(&Task.await(&1))
 ```
 
-#### Task.await vs Task.yield
+#### Task.await vs Task.yield vs Task.yield_many
 
 ##### Task.await
 
