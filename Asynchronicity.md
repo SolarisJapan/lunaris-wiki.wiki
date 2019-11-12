@@ -57,7 +57,8 @@ You can also queue multiple events
 The [Task docs](https://hexdocs.pm/elixir/Task.html) can better explain how Task.await works, but essentially:
 1. The function is called as soon as it is passed to `Task.async`
 2. `Task.await` gives the task a timeout (in ms, default 5000)
-3. * If completed then processing is released back to the main application runtime
+3. Task is processed
+   * If completed then processing is released back to the main application runtime
    * If timeout passes before completion an error is raised
 
 So while all the tasks functions occur concurrently, the above snippet occurs sychronously. I.e. each task is given a timeout sequentially, but the timeout shorts when the task is complete (or complete before even reaching the start of the timeout).
