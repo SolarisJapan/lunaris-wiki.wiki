@@ -73,7 +73,9 @@ Therefore this list of tasks would take longer than a single timeout to finish b
 
 ##### Task.yield
 
-Unlike `Task.await`, `Task.yield` will not throw an exception if the timeout is passed, rather it will release processing back to the main application runtime. The user can then decide to shutdown the task, wait longer, or whatever is appropriate. Just like to `Task.await`, each yield is given it's own timeout. This code segment will take exactly 15 seconds, but none of the functions will finish before their respective timeout.
+Unlike `Task.await`, `Task.yield` will not throw an exception if the timeout is passed, rather it will release processing back to the main application runtime. The user can then decide how to handle unfinished tasks: shutdown the task, wait longer, or whatever is appropriate. Just like to `Task.await`, each yield is given it's own timeout.
+
+This code segment will take exactly 15 seconds, but none of the functions will finish before their respective timeout.
 
 ```
 [fn -> Process.sleep 6000 end, fn -> Process.sleep 11000 end, fn -> Process.sleep 16000 end]
