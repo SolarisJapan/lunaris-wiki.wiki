@@ -54,7 +54,7 @@ You can also queue multiple events
 
 ##### Task.await
 
-The [Task docs](https://hexdocs.pm/elixir/Task.html) can better explain how Task.await works, but essentially:
+The [Task docs](https://hexdocs.pm/elixir/Task.html) can better explain how `Task.await` works, but essentially:
 1. The function is called as soon as it is passed to `Task.async`
 2. `Task.await` gives the task a timeout (in ms, default 5000)
 3. Task is processed
