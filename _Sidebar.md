@@ -3,6 +3,7 @@
 * **[Bugs](/SolarisJapan/lunaris-wiki/wiki/Bugs)**
 * **[Docker](/SolarisJapan/lunaris-wiki/wiki/Docker)**
 * **[Elixir](/SolarisJapan/lunaris-wiki/wiki/Elixir)**
+  * **[Asynchronicity](/SolarisJapan/lunaris-wiki/wiki/Asynchronicity)**
   * **[Contexts](/SolarisJapan/lunaris-wiki/wiki/Contexts)**
   * **[Test Factories](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)**
   * **[Testing](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)**
