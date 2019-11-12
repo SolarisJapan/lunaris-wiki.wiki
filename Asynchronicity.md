@@ -55,7 +55,7 @@ You can also queue multiple events
 ##### Task.await
 
 The [Task docs](https://hexdocs.pm/elixir/Task.html) can better explain how Task.await works, but essentially:
-1. The function is called as soon as it is passed to `Task.async/1`
+1. The function is called as soon as it is passed to `Task.async`
 2. `Task.await` gives the task a timeout (in ms, default 5000)
 3. Task is processed
 3.a If completed then processing is released back to the main application runtime
@@ -63,7 +63,7 @@ The [Task docs](https://hexdocs.pm/elixir/Task.html) can better explain how Task
 
 So while all the tasks functions occur concurrently, the above snippet occurs sychronously. I.e. each task is given a timeout sequentially, but the timeout shorts when the task is complete (or complete before even reaching the start of the timeout).
 
-Therefore this list of tasks would take longer than a single timeout to finish but would not raise an error as none of the individual timeouts expired.
+Therefore this list of tasks would take longer than a single timeout to finish but would not raise an error as none of the individual timeouts expired. The following example will take almost 14 seconds to finish despite each timeout being 5 seconds.
 
 ```
 [fn -> Process.sleep 4000 end, fn -> Process.sleep 8800 end, fn -> Process.sleep 13600 end]
@@ -71,4 +71,23 @@ Therefore this list of tasks would take longer than a single timeout to finish b
 |> Enum.map(&Task.await(&1))
 ```
 
-##### Task.await
+##### Task.yield
+
+Unlike `Task.await`, `Task.yield` will not throw an exception if the timeout is passed, rather it will release processing back to the main application runtime. The user can then decide to shutdown the task, wait longer, or whatever is appropriate. Just like to `Task.await`, each yield is given it's own timeout. This code segment will take exactly 15 seconds, but none of the functions will finish before their respective timeout.
+
+```
+[fn -> Process.sleep 6000 end, fn -> Process.sleep 11000 end, fn -> Process.sleep 16000 end]
+|> Enum.map(&Task.async(&1))
+|> Enum.map(&Task.yield(&1))
+```
+
+##### Task.yield_many
+
+In such cases where the UX may be impacted by how efficient your processing is, it may be nice to know exactly how long the *maximum* timeout would be rather than it depending on the weak links (i.e. slow execution) and order of tasks in a list. This is where `Task.yield_many` may be most appropriate. Rather than mapping through the tasks, you simply past the list directly and provide a total timeout.
+
+The following will allow only up to 5 seconds *total* for each task to complete, and its return value will show which have completed prior to the timeout. See the docs to better understand how to read the output.
+
+```
+[fn -> Process.sleep 6000 end, fn -> Process.sleep 11000 end, fn -> Process.sleep 16000 end]
+|> Enum.map(&Task.async(&1)) |> Task.yield_many()
+```
