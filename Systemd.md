@@ -28,6 +28,7 @@ Store unit files here:
 ```
 # System services
 /etc/systemd/system
+
 # User services
 /etc/systemd/user
 ```
@@ -56,8 +57,10 @@ Systemd has commands to help manage and monitor services.
 ```
 # Manage the service
 systemctl [--user] start|stop|restart example.service
+
 # Check that the service is running correctly
 systemctl [--user] status example.service
+
 # Reload all unit files after changes
 systemctl [--user] daemon-reload
 ```
@@ -68,8 +71,10 @@ Systemd works with journalctl to allow you to see logs output by the script bein
 ```
 # All services
 journalctl [--follow]
+
 # Specific system service
 journalctl [--follow] -u example.service
+
 # Specific user service
 journalctl [--follow] --user-unit example_user.service
 ```
