@@ -101,7 +101,7 @@ Elixir can be installed with the version managing tool [asdf](#version-manager-a
 
 ### Version Manager (asdf)
 
-This section details installing Elixir with the version manager [asdf](https://github.com/asdf-vm/asdf). This is recommended if you have multiple projects on the same server or if the development project uses asdf. Please skip this section if you prefer to use the (standalone elixir](#standalone-elixir).
+This section details installing Elixir with the version manager [asdf](https://github.com/asdf-vm/asdf). This is recommended if you have multiple projects on the same server or if the development project uses asdf. Please skip this section if you prefer to use the [standalone elixir](#standalone-elixir).
 
 First, [install asdf](https://asdf-vm.com/#/core-manage-asdf-vm?id=install) and add the necessary entries to your `bash.rc` file as the guide suggests. Next, install the [Elixir plugin](https://github.com/asdf-vm/asdf-elixir) and [Erlang plugin](https://github.com/asdf-vm/asdf-erlang).
 
