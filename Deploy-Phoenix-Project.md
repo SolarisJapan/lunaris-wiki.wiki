@@ -97,6 +97,24 @@ Log in as the `deploy` user and use the following commands to add erlang apt rep
 
 > Note: You can switch to the `deploy` user with **su deploy** than back to root with **exit** or you can ssh in and keep another session open, **ssh deploy@(ip address)**
 
+### Version Manager (asdf)
+
+Elixir can be installed with the version managing tool (asdf)[https://github.com/asdf-vm/asdf]. This is recommended if you have multiple projects on the same server or if the development project uses asdf.
+
+First, (install asdf)[https://asdf-vm.com/#/core-manage-asdf-vm?id=install] and add the necessary entries to your `bash.rc` file as the guide suggests. Next, install the (Elixir plugin)[https://github.com/asdf-vm/asdf-elixir] and (Erlang plugin)[https://github.com/asdf-vm/asdf-erlang].
+
+After installing asdf and its plugins; create your version file, enter your own Erlang and Elixir versions via editor or command line, install necessary dependencies, and install the versions specified therein.
+
+```
+touch ~/.tool-versions
+echo "erlang 23.0" >> ~/.tool-versions
+echo "elixir 1.10.3" >> ~/.tool-versions
+sudo apt-get install libssl-dev make automake autoconf gcc libncurses5-dev
+asdf install
+```
+
+### Standalone Elixir
+
 You can simply download erlang repository package from its official website and install on your system. This will install all of its dependencies as well.
 
 ```
