@@ -97,9 +97,11 @@ Log in as the `deploy` user and use the following commands to add erlang apt rep
 
 > Note: You can switch to the `deploy` user with **su deploy** than back to root with **exit** or you can ssh in and keep another session open, **ssh deploy@(ip address)**
 
+Elixir can be installed with the version managing tool [asdf](#version-manager-asdf) or [standalone](#standalone-elixir).
+
 ### Version Manager (asdf)
 
-Elixir can be installed with the version managing tool [asdf](https://github.com/asdf-vm/asdf). This is recommended if you have multiple projects on the same server or if the development project uses asdf.
+This section details installing Elixir with the version manager [asdf](https://github.com/asdf-vm/asdf). This is recommended if you have multiple projects on the same server or if the development project uses asdf. Please skip this section if you prefer to use the (standalone elixir](#standalone-elixir).
 
 First, [install asdf](https://asdf-vm.com/#/core-manage-asdf-vm?id=install) and add the necessary entries to your `bash.rc` file as the guide suggests. Next, install the [Elixir plugin](https://github.com/asdf-vm/asdf-elixir) and [Erlang plugin](https://github.com/asdf-vm/asdf-erlang).
 
@@ -115,7 +117,9 @@ asdf install
 
 ### Standalone Elixir
 
-Consider using [asdf](#Version-Manager) to manage your Elixir and Erlang versions. If you have You can simply download erlang repository package from its official website and install on your system. This will install all of its dependencies as well.
+Consider using [asdf](#version-manager-asdf) to manage your Elixir and Erlang versions. If you have decided to use asdf and read through that section, you may skip this section.
+
+You can simply download erlang repository package from its official website and install on your system. This will install all of its dependencies as well.
 
 ```
 wget https://packages.erlang-solutions.com/erlang-solutions_1.0_all.deb
