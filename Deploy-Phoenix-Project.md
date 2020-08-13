@@ -320,14 +320,14 @@ nano config
 ```
 Here are the contents of the **config** file:
 
-```
+```sh
 #!/bin/bash
 
 APP="new_application_name"
 
 BUILD_HOST="new_application_name.slrs.io"
 BUILD_USER="deploy"
-BUILD_AT="/tmp/edeliver/$APP/builds"
+BUILD_AT="/tmp/edeliver/${APP}/builds"
 
 START_DEPLOY=true
 CLEAN_DEPLOY=true
@@ -342,13 +342,13 @@ AUTO_VERSION=revision
 
 # For Phoenix projects, symlink prod.secret.exs to our tmp source
 pre_erlang_get_and_update_deps() {
-  local _prod_secret_path="/home/deploy/apps/$APP/secret/prod.secret.exs"
+  local _prod_secret_path="/home/deploy/apps/${APP}/secret/prod.secret.exs"
   if [ "$TARGET_MIX_ENV" = "prod" ]; then
     status "Linking '$_prod_secret_path'"
     __sync_remote "
       [ -f ~/.profile ] && source ~/.profile
       mkdir -p '$BUILD_AT'
-      ln -sfn '$_prod_secret_path' '$BUILD_AT/config/prod.secret.exs'
+      ln -sfn '$_prod_secret_path' '${BUILD_AT}/config/prod.secret.exs'
     "
   fi
 }
@@ -358,7 +358,7 @@ pre_erlang_clean_compile() {
     __sync_remote "
       [ -f ~/.profile ] && source ~/.profile
       set -e
-      cd '$BUILD_AT'/assets
+      cd '${BUILD_AT}'/assets
       npm install
     "
 
@@ -366,7 +366,7 @@ pre_erlang_clean_compile() {
     __sync_remote "
       [ -f ~/.profile ] && source ~/.profile
       set -e
-      cd '$BUILD_AT'/assets
+      cd '${BUILD_AT}'/assets
       node_modules/.bin/webpack --mode production --silent
     "
 
