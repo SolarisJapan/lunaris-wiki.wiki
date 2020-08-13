@@ -593,6 +593,28 @@ You will also want to ensure that Nginx restarts on server reboot with the follo
 sudo systemctl enable nginx.service
 ```
 
+### SSL Certification with Certbot
+
+After setting up your Nginx service, you can use Certbot to create SSL certificates and automatically renew them.
+
+```
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt-get install python3-certbot-nginx
+```
+
+Ensure the server name is set in your Nginx site configuration:
+
+```
+server_name new_application_name.slrs.io;
+```
+
+Create a security certificate, you may need to allow HTTP traffic through the [UFW firewall](#activating-the-firewall) if you have not already. You can also choose to have Certbot configure Nginx to redirect HTTP traffic through HTTPS.
+
+```
+sudo certbot --nginx -d new_application_name.slrs.io
+```
+
 ## Hardening the Server
 
 ### Secure Shared Memory
