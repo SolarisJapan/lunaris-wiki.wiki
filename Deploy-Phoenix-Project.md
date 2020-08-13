@@ -399,7 +399,17 @@ If the server reboots for any reason, you likely want to app to automatically co
 sudo touch /etc/systemd/system/my_app.service
 ```
 
-Edeliver's wiki provides a [template service file](https://github.com/edeliver/edeliver/wiki/Example-Init-Scripts) for this (use the systemd format). Insert the contents in the file we just created.
+Edeliver's wiki provides a [template service file](https://github.com/edeliver/edeliver/wiki/Example-Init-Scripts) for this (use the systemd format). Insert the contents in the file we just created. Update the `[Unit]` and `[Service]` blocks for your app.
+
+```
+[Unit]
+Description=my_app
+```
+```
+Environment=HOME=/home/deploy/apps/my_app
+ExecStart=/home/deploy/apps/my_app/bin/my_app start
+ExecStop=/home/deploy/apps/my_app/bin/my_app stop
+```
 
 Run the following command to ensure this service starts on reboot:
 
