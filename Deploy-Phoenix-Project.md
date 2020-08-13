@@ -603,10 +603,13 @@ sudo apt-get update
 sudo apt-get install python3-certbot-nginx
 ```
 
-Ensure the server name is set in your Nginx site configuration:
+Ensure the server name is set in your Nginx site configuration file `/etc/nginx/sites-available/new_application_name.slrs.io`:
 
 ```
-server_name new_application_name.slrs.io;
+server {
+  server_name new_application_name.slrs.io;
+  ...
+}
 ```
 
 Create a security certificate, you may need to allow HTTP traffic through the [UFW firewall](#activating-the-firewall) if you have not already. You can also choose to have Certbot configure Nginx to redirect HTTP traffic through HTTPS.
