@@ -615,6 +615,12 @@ Create a security certificate, you may need to allow HTTP traffic through the [U
 sudo certbot --nginx -d new_application_name.slrs.io
 ```
 
+Certbot will auotmatically renew SSL certificates before they expire. You can manually attempt a dry run of the renewal process to ensure there will be no issues.
+
+```
+sudo certbot renew --dry-run
+```
+
 ## Hardening the Server
 
 ### Secure Shared Memory
