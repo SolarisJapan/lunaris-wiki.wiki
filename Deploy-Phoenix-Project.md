@@ -219,7 +219,7 @@ GRANT ALL PRIVILEGES ON DATABASE new_application_database_prod TO phx;
 
 attempt to connect to github via ssh
 ```
-$ ssh -T git@github.com 
+$ ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 ```
 and confirm to add it to list of knownhosts 
 
