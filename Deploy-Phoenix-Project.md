@@ -382,6 +382,15 @@ pre_erlang_clean_compile() {
     APP='$APP' MIX_ENV='$TARGET_MIX_ENV' $MIX_CMD phx.digest.clean $SILENCE
   "
 }
+
+post_extract_release_archive() {
+  status "Removing start_erl.data if it exists"
+  __remote "
+    [ -f ~/.profile ] && source ~/.profile
+    cd $DELIVER_TO/$APP/var $SILENCE
+    rm start_erl.data
+  "
+}
 ```
 > Note on host name, we tend to deploy projects on a subdomain of our **slrs.io** domain, but this may differ depending on your particular project. Confirm the target url, configure it on CloudFlare ( https://www.cloudflare.com/ ), and put the correct url in this config file, or use the *Server IP* instead.
 
