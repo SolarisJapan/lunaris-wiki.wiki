@@ -12,4 +12,4 @@ cd into [DIR_NAME]
 
 ## Setting up netlify:
 
-![Netify](SolarisJapan/lunaris-wiki/img/netify-1.png)
+![Netify](lunaris-wiki/img/netify-1.png)
