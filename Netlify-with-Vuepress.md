@@ -12,4 +12,4 @@ cd into [DIR_NAME]
 
 ## Setting up netlify:
 
-![Netify](img/netify-1.png)
+![Netify](/img/netify-1.png)
