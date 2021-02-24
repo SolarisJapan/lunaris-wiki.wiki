@@ -2,6 +2,8 @@
 
 ## Setting up vuepress:
 
+Initialise vuepress project folder
+
 `npx create-vuepress-site [DIR_NAME]`
 
 Creates a docs folder within the [DIR_NAME] move the contents out of the docs folder into the [DIR_NAME]
