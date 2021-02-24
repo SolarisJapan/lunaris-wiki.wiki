@@ -12,4 +12,4 @@ cd into [DIR_NAME]
 
 ## Setting up netlify:
 
-![Netlify](lunaris-wiki/blob/master/images/netlify1.png)
+![Netlify](https://github.com/SolarisJapan/lunaris-wiki/blob/master/images/netlify1.png)
