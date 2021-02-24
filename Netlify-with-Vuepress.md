@@ -1,4 +1,4 @@
-For reference to vuepress: https://vuepress.vuejs.org/guide/getting-started.html
+![](lunaris-wiki/img/netify-1.png)For reference to vuepress: https://vuepress.vuejs.org/guide/getting-started.html
 
 ## Setting up vuepress:
 
@@ -11,3 +11,5 @@ cd into [DIR_NAME]
 `run npm install`
 
 ## Setting up netlify:
+
+![Netify](https://github.com/SolarisJapan/lunaris-wiki/img/netify-1.png)
