@@ -12,4 +12,14 @@ cd into [DIR_NAME]
 
 ## Setting up netlify:
 
+Connect your git repository to netlify:
+
 ![Netlify](https://raw.githubusercontent.com/SolarisJapan/lunaris-wiki/master/images/netlify1.png)
+
+Click the link to configure settings:
+
+![Netlify](https://raw.githubusercontent.com/SolarisJapan/lunaris-wiki/master/images/netlify2.png)
+
+Fill in the basic details and deploy:
+
+![Netlify](https://raw.githubusercontent.com/SolarisJapan/lunaris-wiki/master/images/netlify3.png)
