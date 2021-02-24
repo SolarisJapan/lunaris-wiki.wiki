@@ -20,6 +20,6 @@ Click the link to configure settings:
 
 ![Netlify](https://raw.githubusercontent.com/SolarisJapan/lunaris-wiki/master/images/netlify2.png)
 
-Fill in the basic details and deploy:
+Only change public directory as seen below:
 
 ![Netlify](https://raw.githubusercontent.com/SolarisJapan/lunaris-wiki/master/images/netlify3.png)
