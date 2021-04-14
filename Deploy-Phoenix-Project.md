@@ -212,6 +212,10 @@ GRANT ALL PRIVILEGES ON DATABASE new_application_database_prod TO phx;
 
 > Make note of the database credentials: username ("phx"), password, and database name
 
+### Postgres configuration
+
+When using a dedicated postgres server it is recommended to use https://pgtune.leopard.in.ua/#/ to fine tune the postgres configuration.
+
 
 
 ## Additional Server Configuration
