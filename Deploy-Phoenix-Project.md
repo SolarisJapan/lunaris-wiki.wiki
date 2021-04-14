@@ -216,6 +216,10 @@ GRANT ALL PRIVILEGES ON DATABASE new_application_database_prod TO phx;
 
 When using a dedicated postgres server it is recommended to use https://pgtune.leopard.in.ua/#/ to fine tune the postgres configuration.
 
+Restart postgresql after editing the configuration:
+```
+sudo service postgresql restart
+```
 
 
 ## Additional Server Configuration
