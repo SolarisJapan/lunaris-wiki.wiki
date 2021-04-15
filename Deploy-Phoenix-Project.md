@@ -232,12 +232,8 @@ $ ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 ```
 and confirm to add it to list of knownhosts 
 
-### Make
-install make and make essentials 
-
 ### Project Dependences 
 Your project may have dependences that need to be installed, for example the Lunaful project needed redis to be installed and wkhtmltopdf is needed to generate pdfs. Make sure to install the dependencies needed by your project.
-
 
 
 ## Production Configuration
