@@ -103,15 +103,16 @@ Elixir can be installed with the version managing tool [asdf](#version-manager-a
 
 This section details installing Elixir with the version manager [asdf](https://github.com/asdf-vm/asdf). This is recommended if you have multiple projects on the same server or if the development project uses asdf. Please skip this section if you prefer to use the [standalone elixir](#standalone-elixir).
 
-First, [install asdf](https://asdf-vm.com/#/core-manage-asdf?id=install) and add the necessary entries to your `.bash.rc` and `.profile` files as the guide suggests. Next, install the [Elixir plugin](https://github.com/asdf-vm/asdf-elixir) and [Erlang plugin](https://github.com/asdf-vm/asdf-erlang).
+First, [install asdf](https://asdf-vm.com/#/core-manage-asdf?id=install) and add the necessary entries to your `.bash.rc` and `.profile` files as the guide suggests. Next, install the [Elixir plugin](https://github.com/asdf-vm/asdf-elixir), [Erlang plugin](https://github.com/asdf-vm/asdf-erlang) and [Nodejs plugin](https://github.com/asdf-vm/asdf-nodejs).
 
 After installing asdf and its plugins; create your version file, enter your own Erlang and Elixir versions via editor or command line, install necessary dependencies, and install the versions specified therein.
 
 ```
 touch ~/.tool-versions
-echo "erlang 23.0" >> ~/.tool-versions
-echo "elixir 1.10.3" >> ~/.tool-versions
-sudo apt-get install libssl-dev make automake autoconf gcc libncurses5-dev
+echo "erlang 23.1.1" >> ~/.tool-versions
+echo "elixir 1.11.1-otp-23" >> ~/.tool-versions
+echo "nodejs 14.14.0" >> ~/.tool-versions
+sudo apt-get -y install build-essential autoconf m4 libncurses5-dev libwxgtk3.0-gtk3-dev libgl1-mesa-dev libglu1-mesa-dev libpng-dev libssh-dev unixodbc-dev xsltproc fop libxml2-utils libncurses-dev openjdk-11-jdk
 asdf install
 ```
 
