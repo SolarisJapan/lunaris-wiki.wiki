@@ -1,4 +1,4 @@
-# Deploying a New Phoenix/Elixir Project to Digital Ocean
+# Deploying a New Phoenix/Elixir Project to Digital Ocean/Vultr
 
 These steps assume you have a working phoenix/elixir project and have reached the point where you would like to deploy this project to a server.  
 
@@ -7,7 +7,7 @@ These steps assume you have a working phoenix/elixir project and have reached th
 ## Create Target Server on Digital Ocean
 
 Start by creating a new Droplet on Digital Ocean, some key points:
-* Image: select distribution `Ubuntu 18.04 x64`
+* Image: select distribution `Ubuntu 20.04 x64`
 * 2GB droplet minimum so things run smoothly
 * Datacenter Region, closest to Japan, Singapore?
 * SSH keys, be sure to add you own along with others that may need to access this Server
