@@ -610,11 +610,10 @@ sudo systemctl enable nginx.service
 ### SSL Certification with Certbot
 
 After setting up your Nginx service, you can use Certbot to create SSL certificates and automatically renew them.
+Resource: https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-20-04
 
 ```
-sudo add-apt-repository ppa:certbot/certbot
-sudo apt-get update
-sudo apt-get install python3-certbot-nginx
+sudo apt install certbot python3-certbot-nginx -y
 ```
 
 Ensure the server name is set in your Nginx site configuration file `/etc/nginx/sites-available/new_application_name.slrs.io`:
@@ -635,6 +634,7 @@ sudo certbot --nginx -d new_application_name.slrs.io
 Certbot will auotmatically renew SSL certificates before they expire. You can manually attempt a dry run of the renewal process to ensure there will be no issues.
 
 ```
+sudo systemctl status certbot.timer
 sudo certbot renew --dry-run
 ```
 
