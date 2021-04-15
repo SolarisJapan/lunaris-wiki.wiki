@@ -1,6 +1,6 @@
 # Deploying a New Phoenix/Elixir Project to Digital Ocean/Vultr
 
-These steps assume you have a working phoenix/elixir project and have reached the point where you would like to deploy this project to a server.  
+These steps assume you have a working phoenix/elixir project and have reached the point where you would like to deploy this project to a server.
 
 :fire: **In all code examples, you must to replace `NewApplicationName` and `new_application_name` with the name of your app!**
 
@@ -213,15 +213,41 @@ GRANT ALL PRIVILEGES ON DATABASE new_application_database_prod TO phx;
 
 > Make note of the database credentials: username ("phx"), password, and database name
 
-### Postgres configuration
+## Dedicated Database Server / DB Server on the app server.
+
+For the best optimization results, and the maximum efficiency for your app, you should run your database server on a dedicated database server instance.
+The most limiting factor to Database performance is usually the number of CPU cores, so if you are looking to tweak a database server, a CPU optimized droplet might be the best option.
+
+However, especially while your app is running in an alpha version etc. running the database on the same server should be absolutely ok. You can move the app to a new server later on, and use the original app server as your new dedicated DB server for this app.
+### Postgres configuration (dedicated DB server)
 
 When using a dedicated postgres server it is recommended to use https://pgtune.leopard.in.ua/#/ to fine tune the postgres configuration.
 
 Restart postgresql after editing the configuration:
+
 ```
 sudo service postgresql restart
 ```
 
+In order to allow incoming connections from the outside, we need to tell postgres to listen everywhere, and then set the rules to who is allowed to connect.
+
+Find the `listen_addresses` setting in `/etc/postgresql/[YOUR VERSION]/main/postgresql.conf` and change it to
+
+```
+listen_addresses = '*'
+```
+
+There are different ways to set the permissions for incoming permissions, but only allowing specific IPs with password authentication would be maximum security.
+
+in `/etc/postgresql/[YOUR VERSION]/main/pg_hba.conf` add a line that should look something like this:
+
+```
+host    all         all         [YOUR CLIENT IP]/32    md5
+```
+
+[You can read more about this configuration here](https://www.thegeekstuff.com/2014/02/enable-remote-postgresql-connection/)
+
+:fire: Try to restart your client *and* database server if you feel like the configurations should work, but you keep getting a `connection refused` error! You might have accidentally blocked your client server because of failed connections. :fire:
 
 ## Additional Server Configuration
 ### Add github to list of knownhosts
@@ -230,9 +256,9 @@ attempt to connect to github via ssh
 ```
 $ ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 ```
-and confirm to add it to list of knownhosts 
+and confirm to add it to list of knownhosts
 
-### Project Dependences 
+### Project Dependences
 Your project may have dependences that need to be installed, for example the Lunaful project needed redis to be installed and wkhtmltopdf is needed to generate pdfs. Make sure to install the dependencies needed by your project.
 
 
@@ -274,7 +300,7 @@ config :new_application_name, NewApplicationName.Repo,
 ```
 > several things to replace in this file, database credentials, Application name, and secret key.. make special note of the CamelCased name on line 3, **NewApplicationNameWeb.Endpoint**.. put your CamelCased Application name in here, but be sure to retain **Web** on the end of the name.
 
-> You are also going to need a secret for line 4, you can generate a new secret key by using **mix phx.gen.secret** on your local machine.  
+> You are also going to need a secret for line 4, you can generate a new secret key by using **mix phx.gen.secret** on your local machine.
 
 
 ### Install  Distillery and edeliver
@@ -291,10 +317,10 @@ Also add :edeliver to extra_applications in the application block, i.e.:
 
 ```
  def application do
-   [   
+   [
      mod: {NewApplicationName.Application, []},
      extra_applications: [:logger, :runtime_tools, :edeliver]
-   ]   
+   ]
  end
 ```
 Use mix to install deps with the command:
