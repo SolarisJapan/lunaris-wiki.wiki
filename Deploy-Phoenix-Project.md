@@ -2,7 +2,7 @@
 
 These steps assume you have a working phoenix/elixir project and have reached the point where you would like to deploy this project to a server.  
 
-:fire: **In all code examples, don't forget to replace `NewApplicationName` and `new_application_name` with the name of your app!**
+:fire: **In all code examples, you must to replace `NewApplicationName` and `new_application_name` with the name of your app!**
 
 ## Create Target Server on Digital Ocean
 
