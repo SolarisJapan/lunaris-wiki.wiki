@@ -141,8 +141,8 @@ Once this completes we simply run the following from the server
 
 *If you are tagging images with latest and deploying that tag instead (not recommended), deploying an update this way may not work, as the image will not be refreshed if it has already been pulled. You can force an upgrade like so:*
 
-* Pull the latest image `docker pull username/lunarisjapan/solaris_cards:1.0.0`
-* **On the Server** Change directory to where the docker-compose.yml exists `/etc/solaris-cards/`
+* Pull the latest image `docker pull username/something/app1.0.0`
+* **On the Server** Change directory to where the docker-compose.yml exists `/etc/app/`
 * Stop the current running Containers `docker-compose down`
 * And start back up the Containers `docker-compose up`
 
