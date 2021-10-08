@@ -1,4 +1,4 @@
-# Guide and best practices for using the [React](https://reactjs.org/).
+# Guide and best practices for using the [React](https://reactjs.org/)
 
 ## Components
 
