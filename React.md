@@ -45,7 +45,7 @@ export default MainComponent;
 - [ESLint VScode plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 - Airbnb configuration: https://www.npmjs.com/package/eslint-config-airbnb
 
-.eslintrc.json
+`.eslintrc.json`:
 ```json
 {
   "env": {
