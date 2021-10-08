@@ -7,7 +7,6 @@
   * **[Contexts](/SolarisJapan/lunaris-wiki/wiki/Contexts)**
   * **[Test Factories](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)**
   * **[Testing](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)**
-* **[Figurine API](/SolarisJapan/lunaris-wiki/wiki/Figurine-Stopre-API)**
 * **Phoenix**
   * **[Cowboy without Nginx](/SolarisJapan/lunaris-wiki/wiki/Cowboy-without-Nginx)**
   * **[Deploy to New DigitalOcean Droplet](/SolarisJapan/lunaris-wiki/wiki/Deploy-Phoenix-Project)**
