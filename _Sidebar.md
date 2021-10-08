@@ -7,8 +7,8 @@
   * **[Test Factories](/SolarisJapan/lunaris-wiki/wiki/Elixir-Test-Factories)**
   * **[Testing](/SolarisJapan/lunaris-wiki/wiki/Elixir-Testing)**
 * **Phoenix**
-  * **[Cowboy without Nginx](/SolarisJapan/lunaris-wiki/wiki/Cowboy-without-Nginx)**
   * **[Deploy to New DigitalOcean Droplet](/SolarisJapan/lunaris-wiki/wiki/Deploy-Phoenix-Project)**
+  * **[Cowboy without Nginx](/SolarisJapan/lunaris-wiki/wiki/Cowboy-without-Nginx)**
   * **[Phoenix in Production Tips](/SolarisJapan/lunaris-wiki/wiki/Phoenix-in-Production)**
   * **[User Authentication](/SolarisJapan/lunaris-wiki/wiki/User-Authentication)**
 * **[React](/SolarisJapan/lunaris-wiki/wiki/React)**
