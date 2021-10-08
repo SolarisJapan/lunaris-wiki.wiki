@@ -1,4 +1,4 @@
-* **[Absinthe](/SolarisJapan/lunaris-wiki/wiki/Absinthe)**
+* **Absinthe**
   * **[Overview](/SolarisJapan/lunaris-wiki/wiki/Absinthe-overview)**
 * **[Bugs](/SolarisJapan/lunaris-wiki/wiki/Bugs)**
 * **[Docker](/SolarisJapan/lunaris-wiki/wiki/Docker)**
