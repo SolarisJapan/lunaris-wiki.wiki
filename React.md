@@ -94,15 +94,15 @@ export default MainComponent;
 `.vscode/settings.json`:
 ```json
 {
-	"[javascript]": {
-		"editor.tabSize": 2,
-		"editor.detectIndentation": false,
-		"editor.formatOnSave": false,
-		"editor.defaultFormatter": "esbenp.prettier-vscode",
-	},
-	"eslint.validate": [
-		"javascript",
-		"javascriptreact"
-	],
+  "[javascript]": {
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false,
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",  
+  ],
 }
 ```
