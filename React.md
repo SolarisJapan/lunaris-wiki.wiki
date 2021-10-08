@@ -1,66 +1,108 @@
-<img src="https://cdn.worldvectorlogo.com/logos/react.svg" width=400>
+# Guide and best practices for using the [React](https://reactjs.org/).
 
-# Guide and best practices for using the [React](https://reactjs.org/) framework.
+## Components
 
-## Style Guide
+- PascalCased file names ending with `.jsx` e.g.: `MyComponent.jsx`
+- Overall all subcomponents must be extracted to a separate file, exported alongside the main component, or defined inside the main component. 
 
-**Make sure to have a Code formatter installed for your code editor.**
+### Examples
 
-VScode users can use [Prettier - Code formatter](https://github.com/prettier/prettier-vscode) and set the settings to auto format on save and paste
+With extracted subcomponent:
+```javascript
+// MainComponent.jsx
+import { ChildComponent } from './components'; 
 
-```
-"editor.formatOnPaste": true,
-"editor.formatOnSave": true,
-```
+const MainComponent = () => {
+  return (
+    <ChildComponent />
+  )
+};
 
-**Imports should use " " double quotation marks**
-
-`import React, { Component } from "react";`
-
-**Class Names should be lowercased and use hyphens for spaces**
-
-`className="foo-bar"`
-
-**Folder structure**
-
-* Folder names should be lower case
-
-`foo`
-
-* File names should be CamelCased
-
-`FooBar.tsx`
-
-A component folder should have an Index file and an Index CSS/SCSS file as its point of entry.
-
-```
-component
-|_foo
-  |_Index.tsx
-  |_Index.scss
+export default MainComponent;
 ```
 
-This will make importing the Component referencing only its name and not having to include further sub directory clauses.
+Defined inside main component:
+```javascript
+// MainComponent.jsx
+const MainComponent = () => {
+  const childComponent = (
+    <div>Hello world!</div>
+  );
 
+  return (
+    <div>
+      {childComponent}
+    </div>
+  )
+};
+
+export default MainComponent;
 ```
-import Foo from "./foo";
 
-#instead of
-import Foo from "./foo/main.tsx";
-```
+## ESLint
 
-## Best Practices
+- Install per project `npx install-peerdeps --dev eslint-config-airbnb`
+- [ESLint VScode plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+- Airbnb configuration: https://www.npmjs.com/package/eslint-config-airbnb
 
-**Always use [Typescript](https://www.typescriptlang.org/) to define Interfaces for a Class**
-
-```
-interface Props {
-  foo: Bar;
+.eslintrc.json
+```json
+{
+  "env": {
+    "es6": true,
+    "node": true
+  },
+  "extends": [
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "airbnb"
+  ],
+  "globals": {
+    "Atomics": "readonly",
+    "SharedArrayBuffer": "readonly"
+  },
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "ecmaVersion": 2020,
+    "sourceType": "module"
+  },
+  "plugins": [
+    "react"
+  ],
+  "settings": {
+    "import/resolver": "webpack"
+  },
+  "rules": {
+    "no-console": "off",
+    "no-undef": "off",
+    "arrow-body-style": "off",
+    "react/style-prop-object": "off",
+    "react/prop-types": "off",
+    "react/jsx-filename-extension": "off",
+    "react/jsx-props-no-spreading": "off",
+    "react/jsx-one-expression-per-line": "off",
+    "react/no-array-index-key": "off",
+    "jsx-a11y/anchor-is-valid": "off"
+  }
 }
+```
 
-interface State {
-  foo: Bar;
+## VSCode Settings
+
+`.vscode/settings.json`:
+```json
+{
+	"[javascript]": {
+		"editor.tabSize": 2,
+		"editor.detectIndentation": false,
+		"editor.formatOnSave": false,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"eslint.validate": [
+		"javascript",
+		"javascriptreact"
+	],
 }
-
-class FooBar extends React.Component<Props, State>{}
 ```
