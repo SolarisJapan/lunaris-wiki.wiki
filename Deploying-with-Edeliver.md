@@ -17,7 +17,6 @@ def project do
   [
     app: :my_app,
     version: "0.1.2",
-    elixir: "~> 1.7",
     # ...
 ```
 
