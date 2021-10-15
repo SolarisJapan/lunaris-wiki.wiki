@@ -8,7 +8,7 @@ We are deploying via [`edeliver`](https://hexdocs.pm/edeliver/readme.html), main
 
 Deploying upgrades takes longer to build, but will ensure a seamless deployment. However, especially when you have major changes in CSS or Javascript, or if you changed something in the function signature of long running processes, it is recommended to do a server restart.
 
-To deploy build an upgrade first create a `Bump version (v0.1.2)` commit, and update the project version in `mix.exs` (versioning follows the [semantic versioning conventions](https://semver.org/))
+To deploy build an upgrade first create a `Bump version (v0.1.2)` commit, and update the project version in `mix.exs` (versioning follows the [semantic versioning conventions](https://semver.org/))<br>
 :fire: !_This is important, because we are using the version bump commits as the `--from` option to build our upgrade!_
 
 ```elixir
